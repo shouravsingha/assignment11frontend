@@ -39,7 +39,7 @@ const Aside = () => {
             <nav className="flex-1 mt-6 space-y-1 px-2">
 
                 <NavLink
-                    to="/dashboard/main"
+                    to="/dashboard"
                     className={({ isActive }) =>
                         `${baseClass} ${isActive ? activeClass : inactiveClass}`
                     }
@@ -101,8 +101,9 @@ const Aside = () => {
 
                 <div className="my-4 h-px bg-slate-700" />
 
+
                 <NavLink
-                    to="/dashboard/profile"
+                    to="/dashboard/myprofile"
                     className={({ isActive }) =>
                         `${baseClass} ${isActive ? activeClass : inactiveClass}`
                     }
@@ -113,23 +114,7 @@ const Aside = () => {
                     </span>
                 </NavLink>
 
-                {/* Logout (UI only) */}
-                <div
-                    className="
-            flex items-center gap-4
-            px-4 py-3
-            rounded-lg
-            cursor-pointer
-            text-red-400
-            hover:bg-red-500/10
-            transition
-          "
-                >
-                    <FiLogOut className="text-xl" />
-                    <span className="hidden md:inline text-sm font-medium">
-                        Logout
-                    </span>
-                </div>
+                
 
             </nav>
         </aside>

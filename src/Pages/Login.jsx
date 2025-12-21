@@ -1,13 +1,13 @@
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import React, { useContext, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import auth from '../Firebase/Firebase.config';
 import { AuthContext } from '../Provider/AuthProvider';
 import { FcGoogle } from 'react-icons/fc';
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 
 const Login = () => {
-    const { setUser, handleGoogleSignIn } = useContext(AuthContext);
+    const { setUser } = useContext(AuthContext);
 
     const navigate = useNavigate();
     const location = useLocation();
@@ -32,17 +32,7 @@ const Login = () => {
             });
     };
 
-    const googleSignIn = () => {
-        handleGoogleSignIn()
-            .then(result => {
-                const user = result.user;
-                setUser(user);
-                navigate(location.state ? location.state : '/');
-            })
-            .catch(error => {
-                console.log(error);
-            });
-    };
+    
 
     const handleForget = () => {
         navigate(`/forget/${email}`);
@@ -96,10 +86,7 @@ const Login = () => {
                                     </button>
                                 </div>
 
-                                {/* Google sign-in */}
-                                <button onClick={googleSignIn} type="button" className="btn">
-                                    <FcGoogle /> Sign in with Google
-                                </button>
+                                
 
                                 {/* Login */}
                                 <button className="btn btn-neutral mt-4">Login</button>
@@ -108,7 +95,7 @@ const Login = () => {
                                 <div>
                                     <p>
                                         Don't have an account? please{" "}
-                                        <Link to={'/signup'} className="text-red-400">register</Link>
+                                        <Link to={'/register'} className="text-red-400">register</Link>
                                     </p>
                                 </div>
 

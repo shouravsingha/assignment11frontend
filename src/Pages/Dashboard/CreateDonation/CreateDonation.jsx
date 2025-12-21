@@ -1,8 +1,28 @@
 import axios from "axios";
-import React, { useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
+import { AuthContext } from "../../../Provider/AuthProvider";
+
 
 const CreateDonation = () => {
     const [showHome, setShowHome] = useState();
+    const { user } = useContext(AuthContext)
+    const [upazilas, setUpazilas] = useState([]);
+    const [districts, setDistricts] = useState([]);
+    const [district, setDistrict] = useState('');
+    const [upazila, setUpazila] = useState('');
+
+
+
+    useEffect(() => {
+        axios.get('/upazilas.json')
+            .then(res => setUpazilas(res.data.upazilas))
+            .catch(err => console.error(err));
+
+        axios.get('/districts.json')
+            .then(res => setDistricts(res.data.districts))
+            .catch(err => console.error(err));
+    }, []);
+
 
     const handleChange = (e) => {
         e.preventDefault()
@@ -35,11 +55,11 @@ const CreateDonation = () => {
         }
         console.log(formData);
         axios.post('http://localhost:5000/donations', formData)
-        .then(res => {
-            console.log(res.data);
-        })
-        .catch(err => console.log(err));
-        
+            .then(res => {
+                console.log(res.data);
+            })
+            .catch(err => console.log(err));
+
 
     };
 
@@ -59,6 +79,8 @@ const CreateDonation = () => {
                             name="requesterName"
                             placeholder="requester name"
                             className="input input-bordered w-full"
+                            value={user?.displayName}
+                            readOnly
                         />
                     </div>
 
@@ -69,6 +91,8 @@ const CreateDonation = () => {
                             name="requesterEmail"
                             placeholder="requester email"
                             className="input input-bordered w-full"
+                            value={user?.email}
+                            readOnly
                         />
                     </div>
 
@@ -94,22 +118,32 @@ const CreateDonation = () => {
 
                     <div>
                         <label className="label text-sm">District</label>
-                        <input
+                        <select
                             type="text"
                             name="district"
+                            value={district}
+                            onChange={(e) => setDistrict(e.target.value)}
                             placeholder="district"
-                            className="input input-bordered w-full"
-                        />
+                            className="select select-bordered w-full"
+                        >
+                        <option value="">Select Your District</option>
+                        {districts.map(d => <option value={d.name} key={d.id}>{d.name}</option>)}
+                        </select>
                     </div>
 
                     <div>
                         <label className="label text-sm">Upazila</label>
-                        <input
+                        <select
                             type="text"
                             name="upazila"
+                            value={upazila}
+                            onChange={(e) => setUpazila(e.target.value)}
                             placeholder='upazila'
-                            className="input input-bordered w-full"
-                        />
+                            className="select select-bordered w-full"
+                        >
+                        <option value="">Select Your Upazila</option>
+                        {upazilas.map(u => <option value={u.name} key={u.id}>{u.name}</option>)}
+                        </select>
                     </div>
 
                     <div>

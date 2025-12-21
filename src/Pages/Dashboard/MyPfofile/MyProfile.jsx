@@ -1,7 +1,7 @@
 import React, { useContext, useState } from 'react';
-import { AuthContext } from '../Provider/AuthProvider';
+import { AuthContext } from '../../../Provider/AuthProvider';
 import { updateProfile } from 'firebase/auth';
-import auth from '../Firebase/Firebase.config';
+import auth from '../../../Firebase/Firebase.config';
 
 const MyProfile = () => {
     const { user, setUser } = useContext(AuthContext);
