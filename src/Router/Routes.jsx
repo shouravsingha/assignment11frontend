@@ -16,6 +16,7 @@ import MyOrders from "../Pages/MyOrders";
 import DashboardLayout from "../DashboardLayout/DashboardLayout";
 import MainDashboard from "../Pages/Dashboard/MainDashboard/MainDashboard";
 import CreateDonation from "../Pages/Dashboard/CreateDonation/CreateDonation";
+import AllUsers from "../Pages/Dashboard/AllUsers/AllUsers";
 
 const router = createBrowserRouter([
   {
@@ -69,11 +70,15 @@ const router = createBrowserRouter([
   },
   {
     path: 'dashboard',
-    element: <DashboardLayout></DashboardLayout>,
+    element: <PrivateRoute><DashboardLayout></DashboardLayout></PrivateRoute>,
     children: [
       {
         path: '/dashboard',
         element: <PrivateRoute><MainDashboard></MainDashboard></PrivateRoute>
+      },
+      {
+        path: 'all-users',
+        element: <PrivateRoute><AllUsers></AllUsers></PrivateRoute>
       },
       {
         path: 'createdonation',

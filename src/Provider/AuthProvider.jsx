@@ -11,6 +11,7 @@ const googleProvider = new GoogleAuthProvider
 const AuthProvider = ({children}) => {
 
     const [loading, setLoading] = useState(true)
+    const [roleLoading, setRoleLoading] = useState(true)
     const [user, setUser] = useState(null)
     const [role, setRole] = useState('')
 
@@ -25,25 +26,28 @@ const AuthProvider = ({children}) => {
             return signInWithPopup(auth, googleProvider)   
     }
 
-    useEffect(() => {
-        if(!user) return
-        axios.get(`http://localhost:5000/users/role/${user.email}`)
-            .then(res => {
-                setRole(res.data.role);
-                setLoading(false)
-
-            })
-    },[user])
-
     useEffect(()=>{
         const unsubscribe = onAuthStateChanged(auth, (currentUser)=>{
             setUser(currentUser)
             setLoading(false)
+            console.log(currentUser);
+            
         })
         return () =>{
             unsubscribe()
         }
     },[])
+
+    useEffect(() => {
+        if(!user) return
+        axios.get(`http://localhost:5000/users/role/${user.email}`)
+            .then(res => {
+                setRole(res.data.role);
+                setRoleLoading(false)
+
+            })
+    },[user])
+
     const authData = {
         registerWithEmailPassword,
         setUser,
@@ -52,6 +56,7 @@ const AuthProvider = ({children}) => {
         setLoading,
         handleGoogleSignIn,
         role,
+        roleLoading
     }
     return (
         <AuthContext value={authData}>

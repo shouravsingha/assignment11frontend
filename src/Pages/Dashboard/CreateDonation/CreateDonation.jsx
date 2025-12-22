@@ -1,17 +1,22 @@
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../../../Provider/AuthProvider";
+import useAxiosSecure from "../../../Hooks/useAxiosSecure";
 
 
 const CreateDonation = () => {
-    const [showHome, setShowHome] = useState();
+    
     const { user } = useContext(AuthContext)
     const [upazilas, setUpazilas] = useState([]);
     const [districts, setDistricts] = useState([]);
     const [district, setDistrict] = useState('');
     const [upazila, setUpazila] = useState('');
+    
+    
+    const axiosSecure = useAxiosSecure()
 
-
+    console.log(user);
+    
 
     useEffect(() => {
         axios.get('/upazilas.json')
@@ -51,12 +56,12 @@ const CreateDonation = () => {
             donationTime,
             patientName,
             reason,
-            showHome
+            donationStatus: 'pending'
         }
-        console.log(formData);
-        axios.post('http://localhost:5000/donations', formData)
+        
+        axiosSecure.post('/donations', formData)
             .then(res => {
-                console.log(res.data);
+                alert(`Donation Created with ID: ${res.data.insertedId}`);
             })
             .catch(err => console.log(err));
 
@@ -81,6 +86,7 @@ const CreateDonation = () => {
                             className="input input-bordered w-full"
                             value={user?.displayName}
                             readOnly
+                            
                         />
                     </div>
 
@@ -100,7 +106,7 @@ const CreateDonation = () => {
                         <label className="label text-sm">Blood Group</label>
                         <select
                             name="bloodGroup"
-
+                            required
                             placeholder="blood group"
                             className="select select-bordered w-full"
                         >
@@ -125,9 +131,10 @@ const CreateDonation = () => {
                             onChange={(e) => setDistrict(e.target.value)}
                             placeholder="district"
                             className="select select-bordered w-full"
+                            required
                         >
                         <option value="">Select Your District</option>
-                        {districts.map(d => <option value={d.name} key={d.id}>{d.name}</option>)}
+                        {districts?.map(d => <option value={d?.name} key={d.id}>{d?.name}</option>)}
                         </select>
                     </div>
 
@@ -140,9 +147,10 @@ const CreateDonation = () => {
                             onChange={(e) => setUpazila(e.target.value)}
                             placeholder='upazila'
                             className="select select-bordered w-full"
+                            required
                         >
                         <option value="">Select Your Upazila</option>
-                        {upazilas.map(u => <option value={u.name} key={u.id}>{u.name}</option>)}
+                        {upazilas?.map(u => <option value={u?.name} key={u.id}>{u?.name}</option>)}
                         </select>
                     </div>
 
@@ -153,6 +161,7 @@ const CreateDonation = () => {
                             name="hospitalName"
                             placeholder="hospital name"
                             className="input input-bordered w-full"
+                            required
                         />
                     </div>
 
@@ -162,6 +171,7 @@ const CreateDonation = () => {
                             name="fullAddress"
                             placeholder="full address"
                             className="textarea textarea-bordered w-full"
+                            required
                         />
                     </div>
 
@@ -172,6 +182,7 @@ const CreateDonation = () => {
                             name="donationDate"
                             placeholder="donation date"
                             className="input input-bordered w-full"
+                            required
                         />
                     </div>
 
@@ -182,6 +193,7 @@ const CreateDonation = () => {
                             name="donationTime"
                             placeholder="donation time"
                             className="input input-bordered w-full"
+                            required
                         />
                     </div>
 
@@ -192,6 +204,7 @@ const CreateDonation = () => {
                             name="patientName"
                             placeholder="patient name"
                             className="input input-bordered w-full"
+                            required
                         />
                     </div>
 
@@ -202,6 +215,7 @@ const CreateDonation = () => {
                             name="reason"
                             placeholder="reason"
                             className="input input-bordered w-full"
+                            required
                         />
                     </div>
 

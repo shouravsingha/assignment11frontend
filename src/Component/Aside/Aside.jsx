@@ -1,4 +1,4 @@
-import React from "react";
+import React, { use, useContext } from "react";
 
 import {
     FiHome,
@@ -6,16 +6,24 @@ import {
     FiDroplet,
     FiDollarSign,
     FiUser,
-    FiLogOut,
     FiPlusCircle,
 } from "react-icons/fi";
 import { NavLink } from "react-router";
+import { AuthContext } from "../../Provider/AuthProvider";
+import { signOut } from "firebase/auth";
+import auth from "../../Firebase/Firebase.config";
 
 const Aside = () => {
     const baseClass =
         "flex items-center gap-4 px-4 py-3 rounded-lg transition cursor-pointer";
     const activeClass = "bg-white/10 text-white";
     const inactiveClass = "hover:bg-white/10 text-slate-200";
+
+    const { role } = useContext(AuthContext)
+
+    const handleLogout = () => {
+        signOut(auth)
+    }
 
     return (
         <aside
@@ -40,6 +48,7 @@ const Aside = () => {
 
                 <NavLink
                     to="/dashboard"
+                    end
                     className={({ isActive }) =>
                         `${baseClass} ${isActive ? activeClass : inactiveClass}`
                     }
@@ -50,17 +59,21 @@ const Aside = () => {
                     </span>
                 </NavLink>
 
-                <NavLink
-                    to="/dashboard/all-users"
-                    className={({ isActive }) =>
-                        `${baseClass} ${isActive ? activeClass : inactiveClass}`
-                    }
-                >
-                    <FiUsers className="text-xl" />
-                    <span className="hidden md:inline text-sm font-medium">
-                        All Users
-                    </span>
-                </NavLink>
+                {
+                    role == 'Admin' && (
+                        <NavLink
+                            to="/dashboard/all-users"
+                            className={({ isActive }) =>
+                                `${baseClass} ${isActive ? activeClass : inactiveClass}`
+                            }
+                        >
+                            <FiUsers className="text-xl" />
+                            <span className="hidden md:inline text-sm font-medium">
+                                All Users
+                            </span>
+                        </NavLink>
+                    )
+                }
 
                 <NavLink
                     to="/dashboard/blood-requests"
@@ -87,17 +100,21 @@ const Aside = () => {
                 </NavLink>
 
                 {/* Create Donation */}
-                <NavLink
-                    to="/dashboard/createdonation"
-                    className={({ isActive }) =>
-                        `${baseClass} ${isActive ? activeClass : inactiveClass}`
-                    }
-                >
-                    <FiPlusCircle className="text-xl" />
-                    <span className="hidden md:inline text-sm font-medium">
-                        Create Donation
-                    </span>
-                </NavLink>
+                {
+                    role == 'Donor' && (
+                        <NavLink
+                            to="/dashboard/createdonation"
+                            className={({ isActive }) =>
+                                `${baseClass} ${isActive ? activeClass : inactiveClass}`
+                            }
+                        >
+                            <FiPlusCircle className="text-xl" />
+                            <span className="hidden md:inline text-sm font-medium">
+                                Create Donation
+                            </span>
+                        </NavLink>
+                    )
+                }
 
                 <div className="my-4 h-px bg-slate-700" />
 
@@ -110,11 +127,20 @@ const Aside = () => {
                 >
                     <FiUser className="text-xl" />
                     <span className="hidden md:inline text-sm font-medium">
-                        Profile
+                        My Profile
                     </span>
                 </NavLink>
+                <button
+                    onClick={handleLogout}
+                    className={`${baseClass} ${inactiveClass} w-full`}
+                >
+                    <FiUser className="text-xl" />
+                    <span className="hidden md:inline text-sm font-medium">
+                        Logout
+                    </span>
+                </button>
 
-                
+
 
             </nav>
         </aside>

@@ -7,12 +7,12 @@ import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import axios from 'axios';
 
 const Register = () => {
-    const { registerWithEmailPassword, user, setUser } = useContext(AuthContext);
+    const { registerWithEmailPassword, setUser } = useContext(AuthContext);
     const [upazilas, setUpazilas] = useState([]);
     const [districts, setDistricts] = useState([]);
     const [district, setDistrict] = useState('');
     const [upazila, setUpazila] = useState('');
-    
+
     const [showPass, setShowPass] = useState(false);
 
     const navigate = useNavigate();
@@ -150,7 +150,7 @@ const Register = () => {
                                 required
                             >
                                 <option value="">Select Your District</option>
-                                {districts.map(d => <option value={d.name} key={d.id}>{d.name}</option>)}
+                                {districts?.map(d => <option value={d?.name} key={d.id}>{d?.name}</option>)}
                             </select>
 
                             {/* upazila */}
@@ -163,7 +163,7 @@ const Register = () => {
                                 required
                             >
                                 <option value="">Select Your Upazila</option>
-                                {upazilas.map(u => <option value={u.name} key={u.id}>{u.name}</option>)}
+                                {upazilas?.map(u => <option value={u?.name} key={u.id}>{u?.name}</option>)}
                             </select>
 
                             {/* password */}
