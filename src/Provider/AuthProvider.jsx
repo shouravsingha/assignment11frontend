@@ -14,6 +14,7 @@ const AuthProvider = ({children}) => {
     const [roleLoading, setRoleLoading] = useState(true)
     const [user, setUser] = useState(null)
     const [role, setRole] = useState('')
+    const [userStatus, setUserStatus] = useState('')
 
 
     const registerWithEmailPassword = (email, password)=>{
@@ -43,6 +44,7 @@ const AuthProvider = ({children}) => {
         axios.get(`http://localhost:5000/users/role/${user.email}`)
             .then(res => {
                 setRole(res.data.role);
+                setUserStatus(res.data.status)
                 setRoleLoading(false)
 
             })
@@ -56,7 +58,8 @@ const AuthProvider = ({children}) => {
         setLoading,
         handleGoogleSignIn,
         role,
-        roleLoading
+        roleLoading,
+        userStatus
     }
     return (
         <AuthContext value={authData}>

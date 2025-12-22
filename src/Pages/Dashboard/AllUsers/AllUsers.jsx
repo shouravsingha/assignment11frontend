@@ -6,12 +6,23 @@ const AllUsers = () => {
     const axiosSecure = useAxiosSecure()
     const [users, setUsers] = useState([])
 
-
-    useEffect(() => {
-
+    const fethUsers = () => {
         axiosSecure.get('/users')
             .then(res => setUsers(res.data))
+    }
+
+
+    useEffect(() => {
+        fethUsers();
     }, [axiosSecure])
+
+    const handleStatusChange = (email, status) =>{
+        axiosSecure.patch(`/update/user/status?email=${email}&status=${status}`)
+        .then(res =>{
+            console.log(res.data);
+            fethUsers();
+        })
+    }
 
     console.log(users);
 
@@ -28,8 +39,8 @@ const AllUsers = () => {
                                 </label>
                             </th>
                             <th>Name</th>
-                            <th>Job</th>
-                            <th>Favorite Color</th>
+                            <th>Role</th>
+                            <th>User Status</th>
                             <th></th>
                         </tr>
                     </thead>
@@ -53,19 +64,20 @@ const AllUsers = () => {
                                                 </div>
                                             </div>
                                             <div>
-                                                <div className="font-bold">Hart Hagerty</div>
-                                                <div className="text-sm opacity-50">United States</div>
+                                                <div className="font-bold">{user?.name}</div>
+                                                <div className="text-sm opacity-50">{user?.email}</div>
                                             </div>
                                         </div>
                                     </td>
                                     <td>
-                                        Zemlak, Daniel and Leannon
-                                        <br />
-                                        <span className="badge badge-ghost badge-sm">Desktop Support Technician</span>
+                                        {user?.role}
                                     </td>
-                                    <td>Purple</td>
+                                    <td>{user?.status}</td>
                                     <th>
-                                        <button className="btn btn-ghost btn-xs">details</button>
+                                        {
+                                            user?.status == 'active' ? (<button onClick={()=>handleStatusChange(user?.email, 'blocked')} className="btn btn-ghost btn-xs">Blocked</button>) : (<button onClick={()=>handleStatusChange(user?.email, 'active')} className="btn btn-ghost btn-xs">Active</button>)
+                                        }
+                                        
                                     </th>
                                 </tr>
                             )

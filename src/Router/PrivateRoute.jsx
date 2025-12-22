@@ -3,7 +3,7 @@ import { AuthContext } from '../Provider/AuthProvider';
 import { Navigate, useLocation } from "react-router-dom";
 
 const PrivateRoute = ({children}) => {
-    const {user, loading, roleLoading} = useContext(AuthContext)
+    const {user, loading, roleLoading, userStatus} = useContext(AuthContext)
     const location = useLocation()
     
     
@@ -13,7 +13,7 @@ const PrivateRoute = ({children}) => {
         </div>
     }
 
-    if (!user) {
+    if (!user || !userStatus == 'blocked') {
         return <Navigate state={location.pathname} to="/login"></Navigate>;
     }
 
