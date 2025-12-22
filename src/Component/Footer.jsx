@@ -11,9 +11,9 @@ const Footer = () => {
             </nav>
             <nav>
                 <div>
-                    <h1 className='text-3xl font-extrabold font'>PawMart</h1>
+                    <h1 className='text-3xl font-extrabold font'>LifeBridge</h1>
                     <br />
-                    <p>“PawMart connects local pet owners and buyers for adoption and pet care products.”</p>
+                    <p>Be a Hero Today 🩸</p>
                 </div>
             </nav>
             <aside>

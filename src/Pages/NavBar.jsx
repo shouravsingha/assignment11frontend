@@ -61,7 +61,7 @@ const NavBar = () => {
 
                 {/* Logo */}
                 <Link to="/" className="text-3xl font-extrabold text-base-content font">
-                    PawMart
+                    LifeBridge
                 </Link>
             </div>
 

@@ -84,7 +84,7 @@ const Register = () => {
                         }).then(() => {
                             setUser(userCredential.user);
 
-                            axios.post('http://localhost:5000/users', formData)
+                            axios.post('https://assignment11backend.vercel.app/users', formData)
                                 .then(res => {
                                     console.log(res.data);
                                     // Redirect to previous page dynamically
